@@ -145,12 +145,17 @@ Todas las respuestas en **celdas Markdown**, redactadas con interpretación prop
 
 | # | Iteración | Entregable | Estado |
 |---|-----------|-----------|--------|
-| 0 | **Base + Docker** | Scaffold completo, `docker-compose` en puerto 5101, `/api/health`, frontend mínimo que arranca. **Se puede levantar en el server desde ya.** | ⬜ |
-| 1 | **Análisis backend (Partes 1–3)** | `analysis.py` carga CSV, entrena modelo, `/api/analysis` devuelve números reales (accuracy, matriz, coeficientes) | ⬜ |
-| 2 | **Análisis backend (Partes 4–5)** | Contraste COMPAS + errores por raza + `/api/predict` para perfiles | ⬜ |
-| 3 | **Generador de notebook** | `notebook_builder.py` + `/api/notebook` → descarga el `.ipynb` con código + respuestas | ⬜ |
-| 4 | **Frontend UI + gráficos** | React con las 5 secciones, Recharts, tester de perfiles, botón de descarga | ⬜ |
-| 5 | **Respuestas + pulido** | Redacción final de respuestas (a–m + ética), README, revisión de números y estilo | ⬜ |
+| 0 | **Base + Docker** | Scaffold completo, `docker-compose` en puerto 5101, `/api/health`, frontend mínimo que arranca. **Se puede levantar en el server desde ya.** | ✅ (PR directo a main) |
+| 0b | **CI/CD auto-deploy** | `deploy.yml` + `ci.yml`, self-hosted runner en el server | ✅ (PR directo a main) |
+| 1+2 | **Análisis backend completo** | `analysis.py`, `/api/analysis`, `/api/predict`, números verificados contra la consigna | ✅ [PR #1](https://github.com/TheGamer406/Caso2_PYE2_IIQ-2026/pull/1) |
+| 3 | **Generador de notebook** | `notebook_builder.py` + `/api/notebook`, outputs reales embebidos, respuestas a–m + ética | ✅ [PR #2](https://github.com/TheGamer406/Caso2_PYE2_IIQ-2026/pull/2) |
+| 4 | **Frontend UI + gráficos** | React con las 5 secciones, Recharts, tester de perfiles, botón de descarga | ✅ [PR #3](https://github.com/TheGamer406/Caso2_PYE2_IIQ-2026/pull/3) |
+| 5 | **Respuestas + pulido** | README final, entrega documentada | ✅ [PR #4](https://github.com/TheGamer406/Caso2_PYE2_IIQ-2026/pull/4) |
+
+> **Nota:** los PRs #1–#4 quedaron listos y con CI en verde, pero el merge a
+> `main` de cada uno requiere aprobación manual (bloqueado por el
+> clasificador de permisos de auto mode) — mergearlos en orden 1→2→3→4
+> antes de que el deploy final refleje todo el trabajo.
 
 Cada iteración se prueba (levantar docker / verificar números) antes de pasar a la siguiente.
 
