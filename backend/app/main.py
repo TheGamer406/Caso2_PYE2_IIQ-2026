@@ -1,7 +1,8 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Response
 from pydantic import BaseModel, Field
 
-from .analysis import Analysis, VARIABLES_X
+from .analysis import DATA_PATH, Analysis, VARIABLES_X
+from .notebook_builder import build_notebook_bytes
 
 app = FastAPI(title="Caso 2 PYE2 - COMPAS")
 
@@ -31,3 +32,15 @@ class PerfilRequest(BaseModel):
 def predict(perfil: PerfilRequest):
     valores = [getattr(perfil, campo) for campo in VARIABLES_X]
     return _analysis.predict_profile(valores)
+
+
+@app.get("/api/notebook")
+def download_notebook():
+    contenido = build_notebook_bytes(DATA_PATH)
+    return Response(
+        content=contenido,
+        media_type="application/x-ipynb+json",
+        headers={
+            "Content-Disposition": 'attachment; filename="Caso2_PYE2_COMPAS.ipynb"'
+        },
+    )
