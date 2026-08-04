@@ -29,8 +29,7 @@ Cada `push` a `main` dispara `.github/workflows/deploy.yml`, que corre en un **s
 
 ### Setup del runner (una sola vez, en el server)
 
-1. En GitHub: **Settings → Actions → Runners → New self-hosted runner**, elegir Linux x64 y seguir los comandos que da GitHub (`./config.sh --url ... --token ...`).
-   - Cuando pida las **labels**, agregar `caso2` (además de las por defecto).
+1. En GitHub: **Settings → Actions → Runners → New self-hosted runner**, elegir Linux x64 y seguir los comandos que da GitHub (`./config.sh --url ... --token ...`). No hace falta agregar labels extra: el workflow usa `self-hosted`, y al ser un runner registrado a nivel de repo, solo atiende jobs de este repositorio.
 2. Requisitos previos en el server:
    ```bash
    sudo apt install -y git docker.io docker-compose-plugin
